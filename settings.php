@@ -24,6 +24,10 @@
 
 defined('MOODLE_INTERNAL') || die;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 if ($ADMIN->fulltree) {
     $settings->add(new admin_setting_configcheckbox('block_assign_download/usersasfolders', get_string('configusersasfolders', 'block_assign_download'),
                        get_string('configusersasfolders_desc', 'block_assign_download'), 1));
