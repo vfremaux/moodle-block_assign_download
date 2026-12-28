@@ -21,7 +21,9 @@
  * @copyright   2017 onwards Valery Fremaux (http://mylearningfactory.com)
  */
 
-defined('MOODLE_INTERNAL') || die();
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 class block_assign_download extends block_base {
 
