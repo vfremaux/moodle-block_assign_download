@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Download of the block_assign_download plugin.
+ *
  * @package     block_assign_download
- * @category    blocks
- * @autor       Valery Fremaux <valery.Fremaux@gmail.com>
+ * @author       Valery Fremaux <valery.Fremaux@gmail.com>
  * @copyright   2017 onwards Valery Fremaux (http://mylearningfactory.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -32,26 +34,26 @@ $blockid = required_param('blockid', PARAM_INT);
 $scope = required_param('scope', PARAM_TEXT);
 $assignid = required_param('assignid', PARAM_TEXT);
 
-if (!$blockrec = $DB->get_record('block_instances', array('id' => $blockid))) {
-    print_error('badblockid', 'block_assign_download');
+if (!$blockrec = $DB->get_record('block_instances', ['id' => $blockid])) {
+    throw new moodle_exception('badblockid', 'block_assign_download');
 }
 
-if (!$assign = $DB->get_record('assign', array('id' => $assignid))) {
-    print_error('invalidassign', 'block_assign_download');
+if (!$assign = $DB->get_record('assign', ['id' => $assignid])) {
+    throw new moodle_exception('invalidassign', 'block_assign_download');
 }
 
 $theblock = block_instance('assign_download', $blockrec);
 
-$params = array('blockid' => $blockrec->id, 'scope' => $scope, 'assignid' => $assignid);
+$params = ['blockid' => $blockrec->id, 'scope' => $scope, 'assignid' => $assignid];
 $url = new moodle_url('/block/assign_download/download.php', $params);
 $PAGE->set_url($url);
 
 if (!$cm = get_coursemodule_from_instance('assign', $assign->id)) {
-    print_error('invalidmodule');
+    throw new moodle_exception('invalidmodule');
 }
 
-if (!$course = $DB->get_record('course', array('id' => $assign->course))) {
-    print_error('coursemisconf');
+if (!$course = $DB->get_record('course', ['id' => $assign->course])) {
+    throw new moodle_exception('coursemisconf');
 }
 
 $context = context_module::instance($cm->id);

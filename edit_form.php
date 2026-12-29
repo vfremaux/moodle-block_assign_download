@@ -20,22 +20,28 @@
  * @package     block_assign_download
  * @author      Moodle 2.x Valery Fremaux <valery.fremaux@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright   2017 onwards Valery Fremaux (http://mylearningfactory.com)
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Block assign download edit form class.
+ */
 class block_assign_download_edit_form extends block_edit_form {
 
+    /**
+     * Specific definition.
+     * @param mixed $mform
+     */
     protected function specific_definition($mform) {
         global $DB, $COURSE;
 
-        $config = get_config('block_assign_download');
-
         $mform->addElement('header', 'configheader', get_string('blocksettings', 'block'));
 
-        $assigns = $DB->get_records_menu('assign', array('course' => $COURSE->id), 'id,name', 'id,name');
+        $assigns = $DB->get_records_menu('assign', ['course' => $COURSE->id], 'id,name', 'id,name');
 
         if (!empty($assigns)) {
             $select = &$mform->addElement('select', 'config_assignid', get_string('assigns', 'block_assign_download'), $assigns);
@@ -48,6 +54,10 @@ class block_assign_download_edit_form extends block_edit_form {
 
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     */
     public function set_data($defaults) {
 
         // Put back into array for a multiple selector.

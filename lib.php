@@ -15,19 +15,23 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Library functions of the block_assign_download plugin.
+ *
  * @package     block_assign_download
- * @category    blocks
- * @autor       Valery Fremaux <valery.Fremaux@gmail.com>
+ * @author       Valery Fremaux <valery.Fremaux@gmail.com>
  * @copyright   2017 onwards Valery Fremaux (http://mylearningfactory.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * This function is not implemented in this plugin, but is needed to mark
  * the vf documentation custom volume availability.
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function block_assign_download_supports_feature($feature) {
     assert(1);

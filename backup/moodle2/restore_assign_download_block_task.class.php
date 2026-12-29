@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Restore assign download block task of the block_assign_download plugin.
+ *
  * @package     block_assign_download
  * @subpackage  backup-moodle2
  * @copyright   2016 onwards Valery Fremaux (valery.fremaux@gmail.com)
@@ -24,46 +26,71 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Specialised restore task for the assign_download block
  * (has own DB structures to backup)
  *
  * TODO: Finish phpdocs
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class restore_assign_download_block_task extends restore_block_task {
 
+    /**
+     * Define my settings.
+     */
     protected function define_my_settings() {
     }
 
+    /**
+     * Define my steps.
+     */
     protected function define_my_steps() {
     }
 
+    /**
+     * Get fileareas.
+     * @return array
+     */
     public function get_fileareas() {
         // No associated fileareas.
-        return array();
+        return [];
     }
 
+    /**
+     * Get configdata encoded attributes.
+     * @return array
+     */
     public function get_configdata_encoded_attributes() {
         // No special handling of configdata.
-        return array();
+        return [];
     }
 
-    static public function define_decode_contents() {
-        return array();
+    /**
+     * Define decode contents.
+     * @return array
+     */
+    public static function define_decode_contents() {
+        return [];
     }
 
-    static public function define_decode_rules() {
-        return array();
+    /**
+     * Define decode rules.
+     * @return array
+     */
+    public static function define_decode_rules() {
+        return [];
     }
 
     // Each block will be responsible for his own remapping in is associated pageid.
+    /**
+     * After restore.
+     */
     public function after_restore() {
         global $DB;
 
-        $courseid = $this->get_courseid();
         $blockid = $this->get_blockid();
-        $oldblockid = $this->get_old_blockid();
 
         // These are fake blocks that can be cached in backup.
         if (!$blockid) {
@@ -72,16 +99,16 @@ class restore_assign_download_block_task extends restore_block_task {
 
         // Adjust the serialized configdata->assignid to the actualized restored assign ids.
         // Get the configdata.
-        $configdata = $DB->get_field('block_instances', 'configdata', array('id' => $blockid));
+        $configdata = $DB->get_field('block_instances', 'configdata', ['id' => $blockid]);
         // Extract configdata.
-        $config = unserialize(base64_decode($configdata));
+        $config = unserialize_object(base64_decode($configdata));
         // Set array of used rss feeds.
         // TODO check this, not sure course modules are stored in backup mapping tables as this.
-        if ($config && !empty($config->assignid)) {
+        if (!empty($config->assignid)) {
 
             $assignids = explode(',', $this->config->assignid);
 
-            $newids = array();
+            $newids = [];
             foreach ($assignids as $assignid) {
                 $newid = $this->get_mappingid('assign', $oldassignid);
                 if ($newid) {
@@ -90,10 +117,10 @@ class restore_assign_download_block_task extends restore_block_task {
             }
 
             $config->assignid = implode(',', $newids);
-            // Serialize back the configdata
+            // Serialize back the configdata.
             $configdata = base64_encode(serialize($config));
             // Set the configdata back.
-            $DB->set_field('block_instances', 'configdata', $configdata, array('id' => $blockid));
+            $DB->set_field('block_instances', 'configdata', $configdata, ['id' => $blockid]);
         }
     }
 

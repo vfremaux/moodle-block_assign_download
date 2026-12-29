@@ -18,8 +18,19 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Block assign download renderer class.
+ * @copyright   2017 onwards Valery Fremaux (http://mylearningfactory.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @package block_assign_download
+ */
 class block_assign_download_renderer extends plugin_renderer_base {
 
+    /**
+     * Render content.
+     * @param mixed $template
+     * @return mixed
+     */
     public function render_content($template) {
         return $this->render_from_template('block_assign_download/content', $template);
     }

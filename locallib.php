@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Local library functions of the block_assign_download plugin.
+ *
  * @package     block_assign_download
- * @category    blocks
- * @autor       Valery Fremaux <valery.Fremaux@gmail.com>
+ * @author       Valery Fremaux <valery.Fremaux@gmail.com>
  * @copyright   2017 onwards Valery Fremaux (http://mylearningfactory.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -26,22 +28,35 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/mod/assign/locallib.php');
 
+/**
+ * Download assign class.
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class download_assign extends assign {
 
+    /** @var mixed Theblock. */
     protected $theblock;
 
+    /**
+     * Set block.
+     * @param mixed $theblock
+     */
     public function set_block($theblock) {
         $this->theblock = $theblock;
     }
 
     /**
      * Open access to the download protected function.
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
      */
     public function download_submissions($userids = false) {
-        global $CFG, $DB;
+        global $CFG;
 
         // More efficient to load this here.
         require_once($CFG->libdir.'/filelib.php');
@@ -55,7 +70,7 @@ class download_assign extends assign {
 
         if (!empty($userids)) {
             // Download all assigments submission or only selected users.
-            foreach($students as $student) {
+            foreach ($students as $student) {
                 if (!in_array($student->id, $userids)) {
                     unset($students[$student->id]);
                 }
@@ -66,8 +81,7 @@ class download_assign extends assign {
         if (!empty($students)) {
 
             // Build a list of files to zip.
-            $filesforzipping = array();
-            $fs = get_file_storage();
+            $filesforzipping = [];
 
             $groupmode = groups_get_activity_groupmode($this->get_course_module());
             // All users.
@@ -79,14 +93,14 @@ class download_assign extends assign {
             }
 
             // Construct the zip file name.
-            $filename = clean_filename($this->get_course()->shortname . '-' .
-                                       $this->get_instance()->name . '-' .
-                                       $groupname.$this->get_course_module()->id . '.zip');
+            $filename = clean_filename($this->get_course()->shortname.'-'.
+                                       $this->get_instance()->name.'-'.
+                                       $groupname.$this->get_course_module()->id.'.zip');
 
             foreach ($students as $student) {
                 $userid = $student->id;
 
-                if ((groups_is_member($groupid, $userid) or !$groupmode or !$groupid)) {
+                if ((groups_is_member($groupid, $userid) || !$groupmode || !$groupid)) {
                     // Get the plugins to add their own files to the zip.
 
                     $submissiongroup = false;
@@ -95,25 +109,25 @@ class download_assign extends assign {
                         $submission = $this->get_group_submission($userid, 0, false);
                         $submissiongroup = $this->get_submission_group($userid);
                         if ($submissiongroup) {
-                            $groupname = $submissiongroup->name . '-';
+                            $groupname = $submissiongroup->name.'-';
                         } else {
-                            $groupname = get_string('defaultteam', 'assign') . '-';
+                            $groupname = get_string('defaultteam', 'assign').'-';
                         }
                     } else {
                         $submission = $this->get_user_submission($userid, false);
                     }
 
                     if ($this->is_blind_marking()) {
-                        $prefix = str_replace('_', ' ', $groupname . get_string('participant', 'assign'));
-                        $prefix = clean_filename($prefix . '_' . $this->get_uniqueid_for_user($userid));
+                        $prefix = str_replace('_', ' ', $groupname.get_string('participant', 'assign'));
+                        $prefix = clean_filename($prefix.'_'.$this->get_uniqueid_for_user($userid));
                     } else {
-                        $prefix = str_replace('_', ' ', $groupname . fullname($student));
-                        $prefix = clean_filename($prefix . '_' . $this->get_uniqueid_for_user($userid));
+                        $prefix = str_replace('_', ' ', $groupname.fullname($student));
+                        $prefix = clean_filename($prefix.'_'.$this->get_uniqueid_for_user($userid));
                     }
 
                     if ($submission) {
 
-                        // CHANGE+ :
+                        // CHANGE+.
                         $this->mark_new($submission->id);
                         // CHANGE-.
 
@@ -132,11 +146,11 @@ class download_assign extends assign {
                                         $prefixedfilename = clean_filename($prefix.'_'.$subtype.'_'.$type.'_');
 
                                         if ($type == 'file') {
-                                            $pathfilename = $prefixedfilename . $file->get_filepath() . $zipfilename;
+                                            $pathfilename = $prefixedfilename.$file->get_filepath().$zipfilename;
                                         } else if ($type == 'onlinetext') {
-                                            $pathfilename = $prefixedfilename . '/' . $zipfilename;
+                                            $pathfilename = $prefixedfilename.'/'.$zipfilename;
                                         } else {
-                                            $pathfilename = $prefixedfilename . '/' . $zipfilename;
+                                            $pathfilename = $prefixedfilename.'/'.$zipfilename;
                                         }
 
                                         $pathfilename = clean_param($pathfilename, PARAM_PATH);
@@ -167,8 +181,8 @@ class download_assign extends assign {
                                         get_string('downloadall', 'assign'));
             $result = $this->get_renderer()->render($header);
             $result .= $this->get_renderer()->notification(get_string('nostudents', 'block_assign_download'));
-            $url = new moodle_url('/mod/assign/view.php', array('id' => $this->get_course_module()->id,
-                                                                    'action'=>'grading'));
+            $url = new moodle_url('/mod/assign/view.php', ['id' => $this->get_course_module()->id,
+                                                                    'action' => 'grading']);
             $result .= $this->get_renderer()->continue_button($url);
             $result .= $this->view_footer();
             return $result;
@@ -183,8 +197,8 @@ class download_assign extends assign {
                                         get_string('downloadall', 'assign'));
             $result .= $this->get_renderer()->render($header);
             $result .= $this->get_renderer()->notification(get_string('nosubmission', 'assign'));
-            $url = new moodle_url('/mod/assign/view.php', array('id'=>$this->get_course_module()->id,
-                                                                    'action'=>'grading'));
+            $url = new moodle_url('/mod/assign/view.php', ['id' => $this->get_course_module()->id,
+                                                                    'action' => 'grading']);
             $result .= $this->get_renderer()->continue_button($url);
             $result .= $this->view_footer();
         } else if ($zipfile = $this->pack_files($filesforzipping)) {
@@ -197,6 +211,10 @@ class download_assign extends assign {
         return $result;
     }
 
+    /**
+     * Mark new.
+     * @param int $submissionid
+     */
     protected function mark_new($submissionid) {
         global $DB, $USER;
 
@@ -205,12 +223,12 @@ class download_assign extends assign {
         $markrec->submissionid = $submissionid;
         $markrec->timeretrieved = time();
         $markrec->userid = $USER->id; // Just as accessory info.
-        if (!$DB->record_exists('block_assign_download', array('submissionid' => $submissionid))) {
+        if (!$DB->record_exists('block_assign_download', ['submissionid' => $submissionid])) {
             // We register the retrieval.
             $DB->insert_record('block_assign_download', $markrec);
         } else {
             // We just update the last retrieval timestamp for this submission.
-            $DB->set_field('block_assign_download', 'timeretrieved', time(), array('submissionid' => $submissionid));
+            $DB->set_field('block_assign_download', 'timeretrieved', time(), ['submissionid' => $submissionid]);
         }
     }
 

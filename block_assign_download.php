@@ -15,34 +15,43 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Main class of the block_assign_download plugin.
+ *
  * @package     block_assign_download
- * @category    blocks
- * @autor       Valery Fremaux <valery.Fremaux@gmail.com>
+ * @author       Valery Fremaux <valery.Fremaux@gmail.com>
  * @copyright   2017 onwards Valery Fremaux (http://mylearningfactory.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
+/**
+ * Block assign download class.
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class block_assign_download extends block_base {
 
-    function init() {
-        global $PAGE;
+    /**
+     * Standard initialization.
+     */
+    public function init() {
         $this->title = get_string('pluginname', 'block_assign_download');
     }
 
     /**
      * is the bloc configurable ?
      */
-    function instance_allow_multiple() {
+    public function instance_allow_multiple() {
         return true;
     }
 
     /**
      * do we have local config
      */
-    function instance_allow_config() {
+    public function instance_allow_config() {
         return true;
     }
 
@@ -50,13 +59,13 @@ class block_assign_download extends block_base {
      *
      */
     public function applicable_formats() {
-        return array('all' => false, 'course' => true, 'admin' => false, 'my' => false);
+        return ['all' => false, 'course' => true, 'admin' => false, 'my' => false];
     }
 
     /**
      * check conditions for visibility
      */
-    function is_empty(){
+    public function is_empty() {
         $this->get_content();
         return(empty($this->content->text) && empty($this->content->footer));
     }
@@ -64,7 +73,7 @@ class block_assign_download extends block_base {
     /**
      * Produce content for the bloc
      */
-    function get_content() {
+    public function get_content() {
         global $PAGE, $OUTPUT, $DB;
 
         $renderer = $PAGE->get_renderer('block_assign_download');
@@ -92,7 +101,7 @@ class block_assign_download extends block_base {
 
             foreach ($assignids as $assignid) {
 
-                $assignname = $DB->get_field('assign', 'name', array('id' => $assignid));
+                $assignname = $DB->get_field('assign', 'name', ['id' => $assignid]);
 
                 $template->assignlbl = get_string('assign', 'block_assign_download', format_string($assignname));
 
@@ -116,14 +125,14 @@ class block_assign_download extends block_base {
                     $template->nosubmissionslbl = $OUTPUT->notification(get_string('nosubmissions', 'block_assign_download'));
                 }
 
-                $params = array('blockid' => $this->instance->id, 'scope' => 'new', 'assignid' => $assignid);
+                $params = ['blockid' => $this->instance->id, 'scope' => 'new', 'assignid' => $assignid];
                 $template->getnewurl = new moodle_url('/blocks/assign_download/download.php', $params);
-                $params = array('blockid' => $this->instance->id, 'scope' => 'all', 'assignid' => $assignid);
+                $params = ['blockid' => $this->instance->id, 'scope' => 'all', 'assignid' => $assignid];
                 $template->getallurl = new moodle_url('/blocks/assign_download/download.php', $params);
                 $template->getnewlbl = get_string('getnew', 'block_assign_download', $template->hasnew);
                 $template->getalllbl = get_string('getall', 'block_assign_download', $template->hasold + $template->hasnew);
 
-                $lastvisitdate = $DB->get_field('block_assign_download', 'MAX(timeretrieved)', array('assignid' => $assignid));
+                $lastvisitdate = $DB->get_field('block_assign_download', 'MAX(timeretrieved)', ['assignid' => $assignid]);
                 if ($lastvisitdate) {
                     $lastvisit = userdate($lastvisitdate);
                 } else {
@@ -136,10 +145,14 @@ class block_assign_download extends block_base {
 
         $this->content->footer = '';
 
-
         return $this->content;
     }
 
+    /**
+     * Has new.
+     * @param int $assignid
+     * @return mixed
+     */
     protected function has_new($assignid) {
         global $DB;
 
@@ -159,11 +172,16 @@ class block_assign_download extends block_base {
                 status = 'submitted' AND
                 ass.assignment = ?
         ";
-        $new = $DB->count_records_sql($sql, array($assignid));
+        $new = $DB->count_records_sql($sql, [$assignid]);
 
         return $new;
     }
 
+    /**
+     * Get new.
+     * @param int $assignid
+     * @return mixed
+     */
     public function get_new($assignid) {
         global $DB;
 
@@ -186,13 +204,18 @@ class block_assign_download extends block_base {
                 latest = 1
         ";
 
-        if ($newsubs = $DB->get_records_sql($sql, array($assignid))) {
+        if ($newsubs = $DB->get_records_sql($sql, [$assignid])) {
             return array_keys($newsubs);
         }
 
-        return array();
+        return [];
     }
 
+    /**
+     * Has old.
+     * @param int $assignid
+     * @return mixed
+     */
     protected function has_old($assignid) {
         global $DB;
 
@@ -214,11 +237,16 @@ class block_assign_download extends block_base {
                 ad.timeretrieved >= ass.timemodified
         ";
 
-        $old = $DB->count_records_sql($sql, array($assignid));
+        $old = $DB->count_records_sql($sql, [$assignid]);
 
         return $old;
     }
 
+    /**
+     * Get old.
+     * @param int $assignid
+     * @return mixed
+     */
     public function get_old($assignid) {
         global $DB;
 
@@ -238,13 +266,18 @@ class block_assign_download extends block_base {
                 ad.timeretrieved >= ass.timemodified
         ";
 
-        if ($oldsubs = $DB->get_records_sql($sql, array($assignid))) {
+        if ($oldsubs = $DB->get_records_sql($sql, [$assignid])) {
             return array_keys($oldsubs);
         }
 
-        return array();
+        return [];
     }
 
+    /**
+     * Get all.
+     * @param int $assignid
+     * @return mixed
+     */
     public function get_all($assignid) {
         global $DB;
 
@@ -260,13 +293,19 @@ class block_assign_download extends block_base {
                 latest = 1
         ";
 
-        if ($oldsubs = $DB->get_records_sql($sql, array($assignid))) {
+        if ($oldsubs = $DB->get_records_sql($sql, [$assignid])) {
             return array_keys($oldsubs);
         }
 
-        return array();
+        return [];
     }
 
+    /**
+     * Instance config save.
+     * @param object $data
+     * @param mixed $nolongerused
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function instance_config_save($data, $nolongerused = false) {
 
         $data->assignid = implode(',', $data->assignid);

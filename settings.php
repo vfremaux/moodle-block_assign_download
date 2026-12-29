@@ -19,7 +19,7 @@
  *
  * @copyright 2012 Aaron Barnes
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @package   block_html
+ * @package   block_assign_download
  */
 
 defined('MOODLE_INTERNAL') || die;
@@ -29,8 +29,10 @@ defined('MOODLE_INTERNAL') || die;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 if ($ADMIN->fulltree) {
-    $settings->add(new admin_setting_configcheckbox('block_assign_download/usersasfolders', get_string('configusersasfolders', 'block_assign_download'),
-                       get_string('configusersasfolders_desc', 'block_assign_download'), 1));
+    $key = 'block_assign_download/usersasfolders';
+    $label = get_string('configusersasfolders', 'block_assign_download');
+    $desc = get_string('configusersasfolders_desc', 'block_assign_download');
+    $settings->add(new admin_setting_configcheckbox($key, $label, $desc, 1));
 }
 
 
