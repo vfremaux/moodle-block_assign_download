@@ -37,7 +37,6 @@ require_once($CFG->dirroot.'/mod/assign/locallib.php');
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class download_assign extends assign {
-
     /** @var mixed Theblock. */
     protected $theblock;
 
@@ -65,8 +64,16 @@ class download_assign extends assign {
         core_php_time_limit::raise();
 
         // Load all users with submit.
-        $students = get_enrolled_users($this->get_context(), "mod/assign:submit", null, 'u.*', null, null, null,
-                        $this->show_only_active_users());
+        $students = get_enrolled_users(
+            $this->get_context(),
+            "mod/assign:submit",
+            null,
+            'u.*',
+            null,
+            null,
+            null,
+            $this->show_only_active_users()
+        );
 
         if (!empty($userids)) {
             // Download all assigments submission or only selected users.
@@ -79,7 +86,6 @@ class download_assign extends assign {
 
         // Get all the files for each student.
         if (!empty($students)) {
-
             // Build a list of files to zip.
             $filesforzipping = [];
 
@@ -126,7 +132,6 @@ class download_assign extends assign {
                     }
 
                     if ($submission) {
-
                         // CHANGE+.
                         $this->mark_new($submission->id);
                         // CHANGE-.
@@ -174,11 +179,13 @@ class download_assign extends assign {
                 }
             }
         } else {
-            $header = new assign_header($this->get_instance(),
-                                        $this->get_context(),
-                                        '',
-                                        $this->get_course_module()->id,
-                                        get_string('downloadall', 'assign'));
+            $header = new assign_header(
+                $this->get_instance(),
+                $this->get_context(),
+                '',
+                $this->get_course_module()->id,
+                get_string('downloadall', 'assign')
+            );
             $result = $this->get_renderer()->render($header);
             $result .= $this->get_renderer()->notification(get_string('nostudents', 'block_assign_download'));
             $url = new moodle_url('/mod/assign/view.php', ['id' => $this->get_course_module()->id,
@@ -190,11 +197,13 @@ class download_assign extends assign {
         $result = '';
 
         if (count($filesforzipping) == 0) {
-            $header = new assign_header($this->get_instance(),
-                                        $this->get_context(),
-                                        '',
-                                        $this->get_course_module()->id,
-                                        get_string('downloadall', 'assign'));
+            $header = new assign_header(
+                $this->get_instance(),
+                $this->get_context(),
+                '',
+                $this->get_course_module()->id,
+                get_string('downloadall', 'assign')
+            );
             $result .= $this->get_renderer()->render($header);
             $result .= $this->get_renderer()->notification(get_string('nosubmission', 'assign'));
             $url = new moodle_url('/mod/assign/view.php', ['id' => $this->get_course_module()->id,
@@ -218,7 +227,7 @@ class download_assign extends assign {
     protected function mark_new($submissionid) {
         global $DB, $USER;
 
-        $markrec = new StdClass;
+        $markrec = new StdClass();
         $markrec->assignid = $this->get_instance()->id;
         $markrec->submissionid = $submissionid;
         $markrec->timeretrieved = time();
@@ -231,5 +240,4 @@ class download_assign extends assign {
             $DB->set_field('block_assign_download', 'timeretrieved', time(), ['submissionid' => $submissionid]);
         }
     }
-
 }

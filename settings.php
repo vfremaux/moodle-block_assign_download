@@ -34,5 +34,3 @@ if ($ADMIN->fulltree) {
     $desc = get_string('configusersasfolders_desc', 'block_assign_download');
     $settings->add(new admin_setting_configcheckbox($key, $label, $desc, 1));
 }
-
-

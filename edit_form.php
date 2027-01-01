@@ -31,7 +31,6 @@
  * Block assign download edit form class.
  */
 class block_assign_download_edit_form extends block_edit_form {
-
     /**
      * Specific definition.
      * @param mixed $mform
@@ -51,7 +50,6 @@ class block_assign_download_edit_form extends block_edit_form {
         }
 
         $mform->addElement('advcheckbox', 'usersasfolders', get_string('usersasfolders', 'block_assign_download'));
-
     }
 
     /**

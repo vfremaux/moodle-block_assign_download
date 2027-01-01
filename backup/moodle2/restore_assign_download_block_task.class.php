@@ -36,7 +36,6 @@
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class restore_assign_download_block_task extends restore_block_task {
-
     /**
      * Define my settings.
      */
@@ -105,7 +104,6 @@ class restore_assign_download_block_task extends restore_block_task {
         // Set array of used rss feeds.
         // TODO check this, not sure course modules are stored in backup mapping tables as this.
         if (!empty($config->assignid)) {
-
             $assignids = explode(',', $this->config->assignid);
 
             $newids = [];

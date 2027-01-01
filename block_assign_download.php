@@ -33,7 +33,6 @@
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class block_assign_download extends block_base {
-
     /**
      * Standard initialization.
      */
@@ -81,26 +80,24 @@ class block_assign_download extends block_base {
         $blockcontext = context_block::instance($this->instance->id);
 
         if (!has_capability('block/assign_download:view', $blockcontext)) {
-            $this->content = new StdClass;
+            $this->content = new StdClass();
             $this->content->text = '';
             $this->content->footer = '';
             return $this->content;
         }
 
-        $template = new StdClass;
+        $template = new StdClass();
 
-        $this->content = new StdClass;
+        $this->content = new StdClass();
 
         if (empty($this->config) || empty($this->config->assignid)) {
             $template->notassigned = true;
             $template->notassignedlbl = $OUTPUT->notification(get_string('notassigned', 'block_assign_download'));
         } else {
-
             $this->content->text = '';
             $assignids = explode(',', $this->config->assignid);
 
             foreach ($assignids as $assignid) {
-
                 $assignname = $DB->get_field('assign', 'name', ['id' => $assignid]);
 
                 $template->assignlbl = get_string('assign', 'block_assign_download', format_string($assignname));
@@ -111,7 +108,7 @@ class block_assign_download extends block_base {
                 }
                 $modcontext = context_module::instance($cm->id);
                 if (!has_capability('mod/assign:grade', $modcontext)) {
-                    $this->content = new StdClass;
+                    $this->content = new StdClass();
                     $this->content->text = '';
                     $this->content->footer = '';
                     return $this->content;
@@ -312,6 +309,4 @@ class block_assign_download extends block_base {
 
         parent::instance_config_save($data);
     }
-
 }
-

@@ -25,7 +25,6 @@
  * @package block_assign_download
  */
 class block_assign_download_renderer extends plugin_renderer_base {
-
     /**
      * Render content.
      * @param mixed $template
